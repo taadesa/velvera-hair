@@ -1,0 +1,21 @@
+# render.yaml
+services:
+  # ── Cron: מריץ את הסקריפר כל 6 שעות ──
+  - type: cron
+    name: velvera-scraper
+    env: python
+    schedule: "0 */6 * * *"
+    buildCommand: pip install -r requirements.txt
+    startCommand: python scraper.py
+
+  # ── Web: מאזין לכניסות ושולח לטלגרם ──
+  - type: web
+    name: velvera-tracker
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn visitor_tracker:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: TELEGRAM_TOKEN
+        value: YOUR_BOT_TOKEN_HERE
+      - key: TELEGRAM_CHAT_ID
+        value: YOUR_CHAT_ID_HERE

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELVÉRA Hair — Premium Hair Extensions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#0d0b09;--ivory:#fdfaf5;--warm:#f7f0e6;--gold:#b8924a;--gold2:#d4aa6a;--muted:#8a7e72;--border:#e4d9cc}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--ivory);color:var(--ink);overflow-x:hidden}
+
+/* ANNOUNCE */
+#announce{background:var(--ink);color:var(--ivory);text-align:center;padding:.6rem 1rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:1.2rem}
+#countdown{color:var(--gold2);font-weight:600;font-size:.85rem;min-width:72px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(253,250,245,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:1rem 4rem}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.1em;color:var(--ink);text-decoration:none}
+.brand b{color:var(--gold)}
+.nav-btn{background:var(--ink);color:var(--ivory);border:none;padding:.55rem 1.4rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:background .2s}
+.nav-btn:hover{background:var(--gold)}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:55% 45%;min-height:88vh}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:6rem 5rem 6rem 6rem;background:var(--warm)}
+.eyebrow{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;display:flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,4.5vw,5rem);line-height:1.04;font-weight:300;margin-bottom:1.6rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:.98rem;color:var(--muted);line-height:1.95;max-width:440px;margin-bottom:2.8rem;font-weight:300}
+.btn-hero{background:var(--ink);color:var(--ivory);border:none;padding:1rem 2.8rem;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:background .25s}
+.btn-hero:hover{background:var(--gold)}
+.trust-pills{display:flex;gap:1.5rem;margin-top:2.2rem;flex-wrap:wrap}
+.pill{font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:.35rem}
+.pill::before{content:'✓';color:var(--gold);font-weight:700}
+.hero-right{background:linear-gradient(150deg,#191310,#2e2015 50%,#191310);display:flex;align-items:center;justify-content:center}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
+.stat{padding:2rem 3rem;text-align:center;border-left:1px solid var(--border)}
+.stat:first-child{border-left:none}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem}
+.stat-l{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+
+/* CATEGORY TABS */
+#cat-nav{
+  position:sticky;top:62px;z-index:90;
+  background:var(--ivory);border-bottom:1px solid var(--border);
+  display:flex;gap:0;overflow-x:auto;
+  scrollbar-width:none;
+}
+#cat-nav::-webkit-scrollbar{display:none}
+.cat-tab{
+  flex-shrink:0;padding:.85rem 1.6rem;
+  font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+  border:none;background:none;cursor:pointer;
+  font-family:'Jost',sans-serif;color:var(--muted);
+  border-bottom:2px solid transparent;
+  transition:all .2s;white-space:nowrap;
+}
+.cat-tab.active,.cat-tab:hover{color:var(--ink);border-bottom-color:var(--gold)}
+.cat-tab .tab-emoji{margin-right:.4rem;font-size:.85rem}
+
+/* CATALOG */
+.catalog-section{padding:3rem 5rem 5rem}
+.cat-section{display:none}
+.cat-section.visible{display:block}
+.cat-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem}
+.cat-title-row{display:flex;align-items:center;gap:.8rem}
+.cat-emoji-big{font-size:1.8rem}
+.cat-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300}
+.cat-count{font-size:.75rem;color:var(--muted);letter-spacing:.1em}
+.updated-tag{font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:.3rem}
+.updated-tag::before{content:'⟳';color:var(--gold)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+
+/* SEARCH BAR */
+.search-wrap{padding:1.5rem 5rem .5rem;display:flex;align-items:center;gap:1rem}
+#search-box{padding:.55rem 1rem;border:1px solid var(--border);background:var(--ivory);font-family:'Jost',sans-serif;font-size:.85rem;color:var(--ink);width:260px;outline:none}
+#search-box:focus{border-color:var(--gold)}
+
+/* PRODUCT CARD */
+.p-card{background:#fff;border:1px solid var(--border);transition:transform .25s,box-shadow .25s;cursor:pointer;position:relative}
+.p-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(13,11,9,.1)}
+.p-img-wrap{aspect-ratio:3/4;background:var(--warm);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.p-img-wrap img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.p-img-fallback{width:55%;height:55%;opacity:.2;position:relative;z-index:0}
+.p-overlay{position:absolute;inset:0;background:rgba(13,11,9,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;opacity:0;transition:opacity .3s;padding:2rem;z-index:2}
+.p-card:hover .p-overlay{opacity:1}
+.btn-shop{background:var(--ivory);color:var(--ink);border:none;padding:.8rem 1.8rem;width:100%;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s;font-weight:500;text-decoration:none;display:block;text-align:center}
+.btn-shop:hover{background:var(--gold);color:var(--ivory)}
+.overlay-note{color:rgba(255,255,255,.35);font-size:.68rem;letter-spacing:.08em}
+.badge-wrap{position:absolute;top:.9rem;left:.9rem;display:flex;flex-direction:column;gap:.4rem;z-index:1}
+.badge{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:.22rem .65rem;font-weight:600}
+.badge-hot{background:#b8924a;color:#fff}
+.badge-new{background:#0d0b09;color:#fff}
+.badge-sale{background:#c0392b;color:#fff}
+.badge-top{background:#1a6b3c;color:#fff}
+.p-info{padding:1.2rem 1.4rem}
+.p-stars{display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem}
+.stars-vis{color:#b8924a;font-size:.78rem}
+.stars-ct{font-size:.72rem;color:var(--muted)}
+.p-name{font-size:.95rem;font-weight:500;margin-bottom:.25rem;line-height:1.4}
+.p-price-row{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.4rem}
+.p-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600}
+.p-was{font-size:.8rem;color:var(--muted);text-decoration:line-through}
+.p-disc{font-size:.68rem;background:#fef3e2;color:#b8924a;padding:.15rem .5rem;font-weight:600}
+.p-orders{font-size:.72rem;color:var(--muted)}
+
+/* LOADING */
+#loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5rem;gap:1rem;color:var(--muted)}
+.spinner{width:32px;height:32px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* TESTIMONIALS */
+.testi{padding:5rem;background:var(--warm)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.t-card{background:var(--ivory);border:1px solid var(--border);padding:2rem}
+.t-stars{color:var(--gold);font-size:.82rem;margin-bottom:1rem}
+.t-text{font-size:.87rem;color:var(--muted);line-height:1.9;margin-bottom:1.5rem;font-style:italic}
+.t-author{display:flex;align-items:center;gap:.8rem}
+.t-av{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:#fff}
+.t-name{font-size:.85rem;font-weight:500}
+.t-loc{font-size:.7rem;color:var(--muted)}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.28);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding:3.5rem 5rem}
+.foot-brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:rgba(255,255,255,.7);margin-bottom:.8rem;font-weight:300;letter-spacing:.1em}
+.foot-brand b{color:var(--gold)}
+.foot-desc{font-size:.8rem;line-height:1.8;color:rgba(255,255,255,.28)}
+.foot-col h5{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:1rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.foot-col ul a{font-size:.8rem;color:rgba(255,255,255,.28);text-decoration:none;transition:color .2s}
+.foot-col ul a:hover{color:var(--gold2)}
+.foot-bottom{background:var(--ink);padding:1.2rem 5rem;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:rgba(255,255,255,.18);flex-wrap:wrap;gap:.5rem}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr}.hero-right{display:none}
+  .hero-left{padding:4rem 2rem}
+  nav{padding:1rem 2rem}
+  .catalog-section,.search-wrap{padding-left:2rem;padding-right:2rem}
+  .grid{grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  .testi-grid{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr;padding:2.5rem 2rem}
+  .foot-bottom{padding:1rem 2rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cat-tab{padding:.75rem 1.1rem;font-size:.7rem}
+}
+@media(max-width:540px){.grid{grid-template-columns:1fr}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero-left>*{animation:fadeUp .7s ease both}
+.hero-left>*:nth-child(2){animation-delay:.1s}
+.hero-left>*:nth-child(3){animation-delay:.2s}
+</style>
+</head>
+<body>
+
+<div id="announce">
+  ⚡ Flash Sale Ends In: <span id="countdown">--:--:--</span> &nbsp;·&nbsp; Free Worldwide Shipping Today
+</div>
+
+<nav>
+  <a class="brand" href="#">VELV<b>É</b>RA Hair</a>
+  <button class="nav-btn" onclick="document.getElementById('cat-nav').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Premium Hair Extensions</div>
+    <h1>Hair That Turns <em>Every Head</em></h1>
+    <p class="hero-sub">8 categories of salon-quality extensions — 100% Remy human hair, curated from the world's top suppliers and delivered worldwide.</p>
+    <button class="btn-hero" onclick="document.getElementById('cat-nav').scrollIntoView({behavior:'smooth'})">Explore All Categories →</button>
+    <div class="trust-pills">
+      <div class="pill">100% Human Hair</div>
+      <div class="pill">Ships Worldwide</div>
+      <div class="pill">Buyer Protection</div>
+      <div class="pill">4.8★ Average</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg viewBox="0 0 280 420" width="220" height="340" fill="none" style="opacity:.35">
+      <ellipse cx="140" cy="80" rx="68" ry="72" fill="#d4aa6a" opacity=".2"/>
+      <path d="M72 155Q50 260 45 400" stroke="#d4aa6a" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M95 162Q78 275 76 405" stroke="#d4aa6a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M118 168Q108 285 108 410" stroke="#d4aa6a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M140 170Q135 290 135 415" stroke="#d4aa6a" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M162 168Q165 288 168 412" stroke="#d4aa6a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M185 162Q200 275 202 405" stroke="#d4aa6a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M208 155Q228 260 232 398" stroke="#d4aa6a" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">47K+</div><div class="stat-l">Happy Customers</div></div>
+  <div class="stat"><div class="stat-n">4.8★</div><div class="stat-l">Average Rating</div></div>
+  <div class="stat"><div class="stat-n">8</div><div class="stat-l">Categories</div></div>
+  <div class="stat"><div class="stat-n">180+</div><div class="stat-l">Countries Served</div></div>
+</div>
+
+<!-- CATEGORY TABS -->
+<div id="cat-nav"></div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <input type="text" id="search-box" placeholder="Search any extension..." oninput="handleSearch()">
+  <span class="updated-tag" id="updated-tag">Auto-updated</span>
+</div>
+
+<!-- CATALOG -->
+<div id="loading"><div class="spinner"></div><span style="font-size:.85rem">Loading products...</span></div>
+<div class="catalog-section" id="catalog-section" style="display:none"></div>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="eyebrow"><span style="display:block;width:32px;height:1px;background:var(--gold)"></span>Real Customers</div>
+  <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300">What They're Saying</h2>
+  <div class="testi-grid">
+    <div class="t-card"><div class="t-stars">★★★★★</div><p class="t-text">"These clip-ins are absolutely stunning. My hairdresser thought they were my natural hair!"</p><div class="t-author"><div class="t-av">S</div><div><div class="t-name">Sarah M.</div><div class="t-loc">Los Angeles, USA</div></div></div></div>
+    <div class="t-card"><div class="t-stars">★★★★★</div><p class="t-text">"Incredible quality for the price. The halo extension blends seamlessly — I wear it every day."</p><div class="t-author"><div class="t-av">E</div><div><div class="t-name">Emma L.</div><div class="t-loc">London, UK</div></div></div></div>
+    <div class="t-card"><div class="t-stars">★★★★★</div><p class="t-text">"Finally found extensions that don't damage my natural hair. The afro kinky set is perfection."</p><div class="t-author"><div class="t-av">A</div><div><div class="t-name">Aisha K.</div><div class="t-loc">Dubai, UAE</div></div></div></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="foot-brand">VELV<b>É</b>RA Hair</div>
+    <p class="foot-desc">Your destination for premium hair extensions — 8 categories, top suppliers, delivered worldwide.</p>
+  </div>
+  <div class="foot-col"><h5>Categories</h5><ul>
+    <li><a href="#" onclick="switchTab('clip-in')">Clip-In</a></li>
+    <li><a href="#" onclick="switchTab('tape-in')">Tape-In</a></li>
+    <li><a href="#" onclick="switchTab('halo')">Halo</a></li>
+    <li><a href="#" onclick="switchTab('afro')">Afro / Kinky</a></li>
+  </ul></div>
+  <div class="foot-col"><h5>Help</h5><ul>
+    <li><a href="#">Shipping Info</a></li>
+    <li><a href="#">Returns</a></li>
+    <li><a href="#">Track Order</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul></div>
+  <div class="foot-col"><h5>Follow Us</h5><ul>
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">TikTok</a></li>
+    <li><a href="#">Pinterest</a></li>
+  </ul></div>
+</footer>
+<div class="foot-bottom">
+  <span>© 2025 VELVÉRA Hair · All rights reserved</span>
+  <span>Affiliate disclosure: We earn a commission on purchases through our links.</span>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   VELVÉRA — Category Catalog
+   Reads products.json generated by scraper.py
+   Sends visit analytics to Telegram via /api/visit
+═══════════════════════════════════════════ */
+
+const CATEGORIES_META = {
+  "clip-in":  {label:"Clip-In Extensions", emoji:"📎"},
+  "tape-in":  {label:"Tape-In Extensions", emoji:"🩹"},
+  "halo":     {label:"Halo Extensions",    emoji:"👑"},
+  "ponytail": {label:"Ponytail Extensions",emoji:"🎀"},
+  "straight": {label:"Straight Hair",      emoji:"➖"},
+  "curly":    {label:"Curly / Wavy",       emoji:"🌊"},
+  "colored":  {label:"Colored / Ombré",    emoji:"🌈"},
+  "afro":     {label:"Afro / Kinky",       emoji:"✊"},
+};
+
+let DATA = {};           // full products.json
+let activeTab = "clip-in";
+let searchMode = false;
+
+const FALLBACK = {
+  "clip-in":  `<svg class="p-img-fallback" viewBox="0 0 100 150"><path d="M28 18Q50 5 72 18L78 145H22Z" fill="#b8924a" opacity=".25"/><line x1="26" y1="55" x2="74" y2="55" stroke="#b8924a" stroke-width="1" opacity=".4"/><line x1="24" y1="85" x2="76" y2="85" stroke="#b8924a" stroke-width="1" opacity=".4"/></svg>`,
+  "tape-in":  `<svg class="p-img-fallback" viewBox="0 0 100 150"><rect x="18" y="25" width="64" height="9" rx="2" fill="#b8924a" opacity=".3"/><rect x="18" y="55" width="64" height="9" rx="2" fill="#b8924a" opacity=".3"/><rect x="18" y="85" width="64" height="9" rx="2" fill="#b8924a" opacity=".3"/></svg>`,
+  "halo":     `<svg class="p-img-fallback" viewBox="0 0 100 150"><ellipse cx="50" cy="22" rx="32" ry="9" fill="none" stroke="#b8924a" stroke-width="1.5" opacity=".45"/><path d="M18 22Q22 100 24 148" stroke="#b8924a" stroke-width="3" stroke-linecap="round" opacity=".35"/><path d="M50 28Q52 110 52 148" stroke="#b8924a" stroke-width="4.5" stroke-linecap="round" opacity=".45"/><path d="M82 22Q78 100 76 148" stroke="#b8924a" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg>`,
+  "ponytail": `<svg class="p-img-fallback" viewBox="0 0 100 150"><ellipse cx="50" cy="28" rx="22" ry="20" fill="#b8924a" opacity=".2"/><rect x="38" y="46" width="24" height="12" rx="3" fill="#b8924a" opacity=".35"/><path d="M42 58Q38 108 40 148" stroke="#b8924a" stroke-width="4" stroke-linecap="round" opacity=".4"/><path d="M58 58Q62 108 62 148" stroke="#b8924a" stroke-width="4" stroke-linecap="round" opacity=".4"/></svg>`,
+  "straight": `<svg class="p-img-fallback" viewBox="0 0 100 150"><path d="M40 10Q50 5 60 10L62 148H38Z" fill="#b8924a" opacity=".25"/></svg>`,
+  "curly":    `<svg class="p-img-fallback" viewBox="0 0 100 150"><path d="M30 20Q70 40 30 70Q70 100 30 130" stroke="#b8924a" stroke-width="3" fill="none" opacity=".4"/><path d="M55 15Q95 40 55 75Q95 105 55 140" stroke="#b8924a" stroke-width="3" fill="none" opacity=".35"/></svg>`,
+  "colored":  `<svg class="p-img-fallback" viewBox="0 0 100 150"><path d="M30 10Q50 5 70 10L75 80Q50 70 25 80Z" fill="#b8924a" opacity=".3"/><path d="M25 80Q50 70 75 80L78 148H22Z" fill="#d4aa6a" opacity=".25"/></svg>`,
+  "afro":     `<svg class="p-img-fallback" viewBox="0 0 100 150"><ellipse cx="50" cy="55" rx="38" ry="42" fill="#b8924a" opacity=".2"/><ellipse cx="50" cy="120" rx="18" ry="25" fill="#b8924a" opacity=".25"/></svg>`,
+};
+
+// ── Telegram visit tracking ──
+function trackVisit(productName) {
+  // שולח ל-visitor-tracker.py דרך endpoint
+  // אם אין server — נשמר locally
+  const info = {
+    time: new Date().toLocaleString('en-GB', {timeZone:'UTC'}),
+    product: productName || 'Homepage',
+    page: window.location.href,
+  };
+  // ניסיון לשלוח ל-endpoint (אם מוגדר)
+  fetch('/api/visit', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(info)
+  }).catch(()=>{}); // silent fail אם אין server
+}
+
+// ── Build category tabs ──
+function buildTabs() {
+  const nav = document.getElementById('cat-nav');
+  Object.entries(CATEGORIES_META).forEach(([key, meta]) => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-tab' + (key === activeTab ? ' active' : '');
+    btn.innerHTML = `<span class="tab-emoji">${meta.emoji}</span>${meta.label}`;
+    btn.onclick = () => switchTab(key);
+    nav.appendChild(btn);
+  });
+}
+
+function switchTab(key) {
+  activeTab = key;
+  searchMode = false;
+  document.getElementById('search-box').value = '';
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  const tabs = document.querySelectorAll('.cat-tab');
+  const keys = Object.keys(CATEGORIES_META);
+  const idx = keys.indexOf(key);
+  if (tabs[idx]) tabs[idx].classList.add('active');
+  document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('visible'));
+  const section = document.getElementById('cat-' + key);
+  if (section) section.classList.add('visible');
+  trackVisit(CATEGORIES_META[key]?.label);
+}
+
+// ── Render products ──
+function cardHTML(p) {
+  const cat = p.category || 'clip-in';
+  const fallback = FALLBACK[cat] || FALLBACK['clip-in'];
+  const imgHTML = p.image
+    ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove()">${fallback}`
+    : fallback;
+
+  const badges = (p.badges||[]).map(b => {
+    const map = {hot:'🔥 Hot',new:'New',sale:'Sale',top:'Top Seller'};
+    const cls = {hot:'badge-hot',new:'badge-new',sale:'badge-sale',top:'badge-top'};
+    return `<span class="badge ${cls[b]||'badge-new'}">${map[b]||b}</span>`;
+  }).join('');
+
+  return `
+  <div class="p-card">
+    <div class="p-img-wrap">
+      <div class="badge-wrap">${badges}</div>
+      ${imgHTML}
+      <div class="p-overlay">
+        <a class="btn-shop" href="${p.affiliate||p.link||'#'}" target="_blank" rel="noopener noreferrer"
+           onclick="trackVisit('${p.name.replace(/'/g,"\\'")}')">
+          Shop on AliExpress →
+        </a>
+        <span class="overlay-note">Opens AliExpress · Buyer Protected</span>
+      </div>
+    </div>
+    <div class="p-info">
+      <div class="p-stars">
+        <span class="stars-vis">${p.stars||'★★★★☆'}</span>
+        <span class="stars-ct">${p.rating||'4.5'}</span>
+      </div>
+      <div class="p-name">${p.name}</div>
+      <div class="p-price-row">
+        <span class="p-price">$${p.price||'39'}</span>
+        ${p.was ? `<span class="p-was">$${p.was}</span>` : ''}
+        ${p.discount ? `<span class="p-disc">${p.discount}</span>` : ''}
+      </div>
+      <div class="p-orders">${p.orders||'500+ orders'}</div>
+    </div>
+  </div>`;
+}
+
+function buildCatalog() {
+  const wrap = document.getElementById('catalog-section');
+  wrap.innerHTML = '';
+
+  Object.entries(CATEGORIES_META).forEach(([key, meta]) => {
+    const products = DATA.categories?.[key]?.products || [];
+    const section = document.createElement('div');
+    section.className = 'cat-section' + (key === activeTab ? ' visible' : '');
+    section.id = 'cat-' + key;
+    section.innerHTML = `
+      <div class="cat-header">
+        <div class="cat-title-row">
+          <span class="cat-emoji-big">${meta.emoji}</span>
+          <h2 class="cat-title">${meta.label}</h2>
+          <span class="cat-count">${products.length} products</span>
+        </div>
+      </div>
+      <div class="grid">${products.length ? products.map(cardHTML).join('') : '<p style="color:var(--muted);font-size:.9rem">Loading products for this category...</p>'}</div>
+    `;
+    wrap.appendChild(section);
+  });
+}
+
+function handleSearch() {
+  const q = document.getElementById('search-box').value.toLowerCase().trim();
+  if (!q) { searchMode = false; switchTab(activeTab); return; }
+  searchMode = true;
+
+  const all = DATA.all || [];
+  const results = all.filter(p => p.name.toLowerCase().includes(q));
+
+  // Show all sections hidden, inject search results
+  document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('visible'));
+
+  let searchSec = document.getElementById('cat-search-results');
+  if (!searchSec) {
+    searchSec = document.createElement('div');
+    searchSec.className = 'cat-section';
+    searchSec.id = 'cat-search-results';
+    document.getElementById('catalog-section').appendChild(searchSec);
+  }
+  searchSec.innerHTML = `
+    <div class="cat-header">
+      <div class="cat-title-row">
+        <span class="cat-emoji-big">🔍</span>
+        <h2 class="cat-title">Search Results</h2>
+        <span class="cat-count">${results.length} found</span>
+      </div>
+    </div>
+    <div class="grid">${results.length ? results.map(cardHTML).join('') : '<p style="color:var(--muted)">No products found.</p>'}</div>
+  `;
+  searchSec.classList.add('visible');
+}
+
+// ── Demo data fallback ──
+function getDemoData() {
+  const demo = {};
+  Object.keys(CATEGORIES_META).forEach(k => {
+    demo[k] = { label: CATEGORIES_META[k].label, emoji: CATEGORIES_META[k].emoji, products: [
+      {name:`Premium ${CATEGORIES_META[k].label}`,category:k,stars:"★★★★★",rating:"4.8",orders:"5,200+ orders",orders_raw:5200,price:"49",was:"89",discount:"-45%",badges:["hot"],image:"",affiliate:"https://s.click.aliexpress.com/e/_c36BDyO9"},
+      {name:`Luxury ${CATEGORIES_META[k].label} Set`,category:k,stars:"★★★★★",rating:"4.9",orders:"12,400+ orders",orders_raw:12400,price:"67",was:"120",discount:"-44%",badges:["top"],image:"",affiliate:"https://s.click.aliexpress.com/e/_c36BDyO9"},
+      {name:`Natural ${CATEGORIES_META[k].label}`,category:k,stars:"★★★★☆",rating:"4.6",orders:"1,800+ orders",orders_raw:1800,price:"38",was:"65",discount:"-42%",badges:[],image:"",affiliate:"https://s.click.aliexpress.com/e/_c36BDyO9"},
+    ]};
+  });
+  return { updated_at: new Date().toISOString(), categories: demo, all: Object.values(demo).flatMap(c=>c.products) };
+}
+
+// ── Load products.json ──
+async function loadProducts() {
+  try {
+    const resp = await fetch('products.json?v=' + Date.now());
+    if (!resp.ok) throw new Error('not found');
+    DATA = await resp.json();
+    if (DATA.updated_at) {
+      const d = new Date(DATA.updated_at);
+      document.getElementById('updated-tag').textContent =
+        `Updated ${d.toLocaleDateString('en',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}`;
+    }
+  } catch(e) {
+    console.warn('Using demo data');
+    DATA = getDemoData();
+    document.getElementById('updated-tag').textContent = 'Demo mode — run scraper.py for real products';
+  }
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('catalog-section').style.display = 'block';
+  buildTabs();
+  buildCatalog();
+  trackVisit('Homepage');
+}
+
+// ── Countdown ──
+const end = Date.now() + 11*3600000 + 47*60000;
+function tick(){
+  const d=end-Date.now(); if(d<=0){document.getElementById('countdown').textContent='EXPIRED';return}
+  const h=Math.floor(d/3600000),m=Math.floor((d%3600000)/60000),s=Math.floor((d%60000)/1000);
+  document.getElementById('countdown').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+tick(); setInterval(tick,1000);
+
+loadProducts();
+</script>
+</body>
+</html>
